@@ -41,4 +41,4 @@ Cada lição: regra, por quê e evidência. Grave aqui só o que o Juliano aprov
 
 ## 11/12/2026 — Reels sempre em 1080 (regra)
 - **Sequência de Reel é 1080×1920, nunca 4K**, mesmo com bruto 4K (`create_sequence_from_clips` pega 2160×3840 do bruto: troque com `setSettings` antes de montar, ou converta no fim).
-- Conversão de sequência pronta: `Felipe/02. Vídeos/03. Shorts/12. Dezembro/para_1080.jsx` → `para1080('Reel_X_v01','Reel_X_v02_1080')`: clona, muda o frame, Scale do Motion ×0,5 e Blurriness ×0,5. Posição é normalizada e o Scale do Transform é relativo à camada: esses não mudam.
+- Conversão de sequência pronta: `scripts/para_1080.jsx` → `para1080('Reel_X_v01','Reel_X_v02_1080')`: clona, muda o frame, Scale do Motion ×0,5 e Blurriness ×0,5. Posição é normalizada e o Scale do Transform é relativo à camada: esses não mudam.

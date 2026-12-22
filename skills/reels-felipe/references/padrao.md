@@ -10,7 +10,7 @@ Sequência 1080×1920, 30 fps. Referência máxima de **performance**: o Reel do
 - A1: voz. A2–A4: música e risers.
 
 ## Tela dividida (Shorts Outubro, aprovada)
-- Sequência 2160×3840 (decupagem pela skill): Felipe fica em **100%** (90% deixa faixa preta na lateral), Position (0,5; 0,8333) com o cabelo na divisão.
+- Sequência 1080×1920, 30 fps (regra geral, 22/12/2026): o Felipe do bruto 4K fica em **50%** (45% deixa faixa preta na lateral), Position (0,5; 0,8333) com o cabelo na divisão.
 - **Troca tela cheia ↔ tela dividida só no corte da V1 (regra, 06/11/2026).** Cada bloco de B-roll começa no início de um clipe da V1 e termina no fim de um clipe da V1. O clipe da V1 fica inteiro numa posição só (dividida ou cheia), **sem keyframe** de Position/Scale no meio. Dentro do bloco as mídias podem trocar em qualquer ponto.
 - Mídia na metade de cima (y de 0 a 960 px). Felipe na metade de baixo, com **90% da escala**, rosto inteiro (o topo do cabelo encosta na divisão).
 - Foto/vídeo: preenche a metade de cima; Crop Bottom pra não passar da divisão. Escala de still pra cobrir a metade de cima: 88,9 × w/h (em % do quadro).

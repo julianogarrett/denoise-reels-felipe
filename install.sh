@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala as skills reels-felipe + premiere-base e tudo que elas usam (macOS).
+# Instala as skills reels-felipe + premiere-base + decupagem e tudo que elas usam (macOS).
 # Uso: ./install.sh   (rode de dentro da pasta clonada; pode rodar de novo sem problema)
 set -e
 cd "$(dirname "$0")"
@@ -14,7 +14,7 @@ ARCH=$(uname -m); [ "$ARCH" = "arm64" ] || ARCH=amd64
 mkdir -p "$BIN" "$SKILLS"
 
 echo "1. Skills"
-for s in premiere-base reels-felipe; do
+for s in premiere-base reels-felipe decupagem; do
   dst="$SKILLS/$s"
   if [ -L "$dst" ]; then rm "$dst"
   elif [ -e "$dst" ]; then mv "$dst" "$dst.antiga-$(date +%Y%m%d%H%M%S)"; warn "$s já existia: renomeei a antiga para $dst.antiga-*"
@@ -42,6 +42,10 @@ for t in ffmpeg ffprobe; do
   fi
   ok "$t em $BIN/$t"
 done
+
+# transcritor da Apple usado na decupagem e nas legendas (precisa do macOS 26+)
+if swiftc -O "$REPO/tools/fala.swift" -o "$BIN/fala"; then ok "fala em $BIN/fala"
+else warn "não consegui compilar o fala (precisa do macOS 26+ e das Command Line Tools atualizadas)"; fi
 
 echo "3. Node (para o MCP do Premiere)"
 if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 20 ]; then

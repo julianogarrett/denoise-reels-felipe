@@ -8,7 +8,7 @@
 # correcoes.py (opcional) define fix(words,T,find,merge,sub) e/ou REP={'errado':'certo'} (troca palavra inteira).
 import json,re,sys,os,subprocess
 FF=os.path.expanduser('~/.local/bin/ffmpeg')
-FALA='/Users/julianogarrett/deNoise/02. Ferramentas/03. Dev/denoise-cortes/bin/fala'
+FALA=os.path.expanduser("~/.local/bin/fala")
 
 def ler_dump(p):
     rows=[l.split('\t') for l in open(p).read().replace('\r','\n').splitlines() if l.strip()]

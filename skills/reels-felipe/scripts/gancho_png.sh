@@ -5,7 +5,8 @@
 #  -> <leva>/02. Brolls/Textos gancho/gancho_<prefixo>_01.png, _02.png ...  (no máximo ~20 caracteres por linha)
 L="$1"; P="$2"; shift 2
 D="$L/02. Brolls/Textos gancho"; mkdir -p "$D"
-F="/Users/julianogarrett/deNoise/02. Ferramentas/03. Dev/denoise-cortes/css/fontes/Inter-Bold.ttf"
+F="${INTER_BOLD:-$HOME/Library/Fonts/Inter-Bold.ttf}"
+[ -f "$F" ] || { echo "Falta a Inter Bold em $F (ou defina INTER_BOLD com o caminho do .ttf)"; exit 1; }
 i=1
 for t in "$@"; do
   t2=$(printf '%s' "$t" | sed "s/'/\\\\'/g; s/:/\\\\:/g; s/%/\\\\%/g")

@@ -10,6 +10,7 @@ function findItem(name,par){par=par||app.project.rootItem;for(var i=0;i<par.chil
 function findBin(name,par){par=par||app.project.rootItem;for(var i=0;i<par.children.numItems;i++){var c=par.children[i];if(c.type==2){if(c.name==name)return c;var r=findBin(name,c);if(r)return r;}}return null;}
 function ensureBin(parent,name){for(var i=0;i<parent.children.numItems;i++){var c=parent.children[i];if(c.type==2&&c.name==name)return c;}return parent.createBin(name);}
 function clipAt(track,st){for(var i=0;i<track.clips.numItems;i++){if(Math.abs(track.clips[i].start.seconds-st)<0.03)return track.clips[i];}return null;}
+// sem in-point = in 0 (21/12/2026): sem marcar in/out, still/video entra com a duracao inteira e o overwrite apaga tudo depois na faixa
 // coloca item (opcionalmente com in-point) e ajusta o fim
 // grade de frames: TODO início/fim de clipe deve cair num frame inteiro da sequência (senão sobra vão de fração de frame = "frame fantasma")
 var TPS=254016000000;
@@ -18,8 +19,9 @@ function snapTicks(sec){var fr=seqFR();return Math.round(sec*TPS/fr)*fr;}
 function snap(sec){return snapTicks(sec)/TPS;}
 function TT(ticks){var t=new Time();t.ticks=String(ticks);return t;}
 // coloca item (opcionalmente com in-point) com início e fim encaixados no frame
-function place(track,item,start,end,inPt){var st=snapTicks(start),en=snapTicks(end);if(en<=st)return null;var stS=st/TPS,enS=en/TPS;
- if(inPt!=null){item.setInPoint(inPt,4);item.setOutPoint(inPt+(enS-stS)+0.2,4);}track.overwriteClip(item,TT(st));if(inPt!=null){item.clearInPoint(4);item.clearOutPoint(4);}
+// out = in + duração exata: a folga de 0,2 s que havia aqui comia 4 frames do clipe seguinte (06/11/2026)
+function place(track,item,start,end,inPt){var st=snapTicks(start),en=snapTicks(end);if(en<=st)return null;var stS=st/TPS,enS=en/TPS;if(inPt==null)inPt=0;
+ if(inPt!=null){item.setInPoint(inPt,4);item.setOutPoint(inPt+(enS-stS),4);}track.overwriteClip(item,TT(st));if(inPt!=null){item.clearInPoint(4);item.clearOutPoint(4);}
  var c=clipAt(track,stS);if(c){c.end=TT(en);}return c;}
 function comp(c,mn){for(var k=0;k<c.components.numItems;k++){if(c.components[k].matchName==mn||c.components[k].displayName==mn)return c.components[k];}return null;}
 function prop(cp,name){for(var p=0;p<cp.properties.numItems;p++){if(cp.properties[p].displayName==name)return cp.properties[p];}return null;}

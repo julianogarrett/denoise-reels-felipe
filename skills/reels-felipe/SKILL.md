@@ -3,8 +3,6 @@ name: reels-felipe
 description: "Edita os Reels/Shorts verticais do Felipe (cliente do Juliano, biografias curtas de criadores como Mark Rober, Sidemen, Colin & Samir, Hacksmith, Yes Theory) no Adobe Premiere pelo MCP Bridge, no padrão aprovado em outubro de 2026. Cobre: decupagem opcional do bruto (retakes, corte em cima da palavra, sem respiro), B-roll com ~70% de cobertura (trechos de vídeo do YouTube, fotos reais e prints de YouTube no exato momento citado), tela dividida (mídia em cima, Felipe embaixo, fundo da cor da mídia), animação de entrada, sound design (gancho com tensão, Riser Sword no clímax, cordas da Class Act no final, músicas mescladas entre Reels) e lista de ajustes de legenda. Use sempre que o pedido envolver Reels, Shorts, vídeo vertical ou \"leva de shorts\" do Felipe, decupagem de bruto de Reel, Shorts Outubro/Setembro/Agosto, tela dividida, B-roll ou música de Reel, mesmo que o usuário não cite esta skill. Para documentários longos do Felipe, use docs-felipe."
 ---
 
-> **Outra IA (ChatGPT/Codex etc.):** antes desta skill, leia `~/deNoise/AGENTS.md` (regras da casa e memória) e `~/deNoise/02. Ferramentas/02. Skills/FERRAMENTAS.md` (o que é "Claude in Chrome", subagente, artifact e onde ficam os scripts).
-
 # Reels do Felipe
 
 Carregue também a skill **premiere-base** (conexão, ExtendScript, scripts e armadilhas do Bridge). Trate o Juliano de forma informal e nunca o chame de "senhor".
@@ -20,9 +18,9 @@ O Felipe grava Reels de 1–2 min contando a história de um criador. Normalment
 
 Scripts: os da premiere-base. A decupagem (`decupagem.py`) mudou para a skill `decupagem` em 21/11/2026; o caminho antigo é um atalho.
 
-Scripts comuns: os da premiere-base (`~/deNoise/02. Ferramentas/02. Skills/premiere-base/scripts/`).
+Scripts comuns: os da premiere-base (`~/.claude/skills/premiere-base/scripts/`).
 
-Scripts próprios (dez/2026): `scripts/legendas_reel.py` (`audio` monta o A1 da timeline e transcreve com o `fala`; `srt` gera as duas faixas, tela dividida e tela cheia, sem cruzar corte da V1, com `correcoes.py` por Reel) e `scripts/gancho_png.sh` (PNGs do gancho, Inter Bold 150, preto em caixa branca, na linha da divisão). Funções de montagem (B-roll, tela dividida, enquadramento, animação, gancho, música, legenda) em `Felipe/02. Vídeos/03. Shorts/12. Dezembro/reel_felipe.jsx`, com `NOME`, `BRUTO` e `GANCHO` definidos antes.
+Scripts próprios (dez/2026): `scripts/legendas_reel.py` (`audio` monta o A1 da timeline e transcreve com o `fala`; `srt` gera as duas faixas, tela dividida e tela cheia, sem cruzar corte da V1, com `correcoes.py` por Reel) e `scripts/gancho_png.sh` (PNGs do gancho, Inter Bold 150, preto em caixa branca, na linha da divisão). Funções de montagem (B-roll, tela dividida, enquadramento, animação, gancho, música, legenda) em `scripts/reel_felipe.jsx`, com `NOME`, `BRUTO` e `GANCHO` definidos antes.
 
 **Sequência sempre em 1080×1920** (regra, 11/12/2026), mesmo com bruto 4K. Ver `aprendizado.md`.
 
