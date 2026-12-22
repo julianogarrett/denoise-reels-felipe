@@ -45,6 +45,7 @@ A skill trabalha em etapas (B-roll → tela dividida → música → legendas), 
 ## O que NÃO está aqui (pegue com a deNoise)
 
 - **Músicas e SFX licenciados** (Class Act Piano/Brass/Violin Resonance/Reprise Strings, Riser Sword, Risers, Impacts etc.). A skill cita os nomes e níveis; os arquivos ficam no projeto de referência e na pasta de assets do estúdio.
+- **Skill `decupagem` e o transcritor `fala`** (do painel deCupagem). A `reels-felipe` cita os dois; o `decupagem.py` vai junto, mas ele e o `legendas_reel.py` precisam do `fala`, e os caminhos no topo dos scripts são os do Mac da deNoise: ajuste para o seu.
 - **Projetos e brutos do cliente** (`shorts agosto.prproj`, levas de outubro). Os caminhos citados nas skills seguem a estrutura de pastas da deNoise (`00. Clientes/01. Ongoing/Felipe/...`).
 
 ## Regras que a skill segue

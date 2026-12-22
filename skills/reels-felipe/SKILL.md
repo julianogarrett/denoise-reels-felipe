@@ -1,20 +1,30 @@
 ---
 name: reels-felipe
-description: Edita os Reels/Shorts verticais do Felipe (cliente do Juliano, biografias curtas de criadores como Mark Rober, Sidemen, Colin & Samir, Hacksmith, Yes Theory) no Adobe Premiere pelo MCP Bridge, no padrão aprovado em outubro de 2026. Cobre: B-roll com ~70% de cobertura (trechos de vídeo do YouTube, fotos reais e prints de YouTube no exato momento citado), tela dividida (mídia em cima, Felipe embaixo, fundo da cor da mídia), animação de entrada, sound design (gancho com tensão, Riser Sword no clímax, cordas da Class Act no final, músicas mescladas entre Reels) e lista de ajustes de legenda. Use sempre que o pedido envolver Reels, Shorts, vídeo vertical ou "leva de shorts" do Felipe, Shorts Outubro/Setembro/Agosto, tela dividida, B-roll ou música de Reel, mesmo que o usuário não cite esta skill. Para documentários longos do Felipe, use docs-felipe.
+description: "Edita os Reels/Shorts verticais do Felipe (cliente do Juliano, biografias curtas de criadores como Mark Rober, Sidemen, Colin & Samir, Hacksmith, Yes Theory) no Adobe Premiere pelo MCP Bridge, no padrão aprovado em outubro de 2026. Cobre: decupagem opcional do bruto (retakes, corte em cima da palavra, sem respiro), B-roll com ~70% de cobertura (trechos de vídeo do YouTube, fotos reais e prints de YouTube no exato momento citado), tela dividida (mídia em cima, Felipe embaixo, fundo da cor da mídia), animação de entrada, sound design (gancho com tensão, Riser Sword no clímax, cordas da Class Act no final, músicas mescladas entre Reels) e lista de ajustes de legenda. Use sempre que o pedido envolver Reels, Shorts, vídeo vertical ou \"leva de shorts\" do Felipe, decupagem de bruto de Reel, Shorts Outubro/Setembro/Agosto, tela dividida, B-roll ou música de Reel, mesmo que o usuário não cite esta skill. Para documentários longos do Felipe, use docs-felipe."
 ---
+
+> **Outra IA (ChatGPT/Codex etc.):** antes desta skill, leia `~/deNoise/AGENTS.md` (regras da casa e memória) e `~/deNoise/02. Ferramentas/02. Skills/FERRAMENTAS.md` (o que é "Claude in Chrome", subagente, artifact e onde ficam os scripts).
 
 # Reels do Felipe
 
 Carregue também a skill **premiere-base** (conexão, ExtendScript, scripts e armadilhas do Bridge). Trate o Juliano de forma informal e nunca o chame de "senhor".
 
-O Felipe grava Reels de 1–2 min contando a história de um criador. O Juliano faz a decupagem (V1/A1) e os punch-ins. A skill faz **cerca de 70% da edição mecânica**: B-roll, tela dividida, animação, música e a lista de legendas. Depois o Juliano finaliza.
+O Felipe grava Reels de 1–2 min contando a história de um criador. Normalmente o Juliano faz a decupagem (V1/A1) e os punch-ins. A skill faz **cerca de 70% da edição mecânica**: B-roll, tela dividida, animação, música e a lista de legendas. Depois o Juliano finaliza.
+
+**Decupagem:** é da skill **decupagem** (perfil `felipe-reels`, aprovado). Vídeo que chega só com bruto: decupe antes, numa sequência nova. Se ele já decupou, a V1/A1 é dele: não mexa.
 
 | Arquivo | Conteúdo |
 |---|---|
 | `references/padrao.md` | Números exatos: tela dividida, animação, música (níveis e faixas), legendas |
 | `references/aprendizado.md` | **Leia primeiro.** O que o Juliano aprovou e o que corrigiu, leva por leva |
 
-Scripts: os da premiere-base (`~/.claude/skills/premiere-base/scripts/`).
+Scripts: os da premiere-base. A decupagem (`decupagem.py`) mudou para a skill `decupagem` em 21/11/2026; o caminho antigo é um atalho.
+
+Scripts comuns: os da premiere-base (`~/deNoise/02. Ferramentas/02. Skills/premiere-base/scripts/`).
+
+Scripts próprios (dez/2026): `scripts/legendas_reel.py` (`audio` monta o A1 da timeline e transcreve com o `fala`; `srt` gera as duas faixas, tela dividida e tela cheia, sem cruzar corte da V1, com `correcoes.py` por Reel) e `scripts/gancho_png.sh` (PNGs do gancho, Inter Bold 150, preto em caixa branca, na linha da divisão). Funções de montagem (B-roll, tela dividida, enquadramento, animação, gancho, música, legenda) em `Felipe/02. Vídeos/03. Shorts/12. Dezembro/reel_felipe.jsx`, com `NOME`, `BRUTO` e `GANCHO` definidos antes.
+
+**Sequência sempre em 1080×1920** (regra, 11/12/2026), mesmo com bruto 4K. Ver `aprendizado.md`.
 
 ## Antes de começar
 Confirme numa mensagem só:
@@ -52,7 +62,7 @@ Padrão atual em `references/padrao.md`. Em resumo: durante cada B-roll, a mídi
 - Fotos e vídeos **preenchem** a metade de cima, com Crop Bottom pra não invadir o Felipe. Nas fotos com gente, o corte lateral segue os rostos (`rostos.swift`).
 - Mídia pequena ou de fundo liso (gráfico, print, logo, produto em fundo branco, thumb com texto) entra **inteira e legível**, com até 92% da largura, sobre um **fundo da mesma cor da borda da mídia** cobrindo a metade de cima.
 - Fundos numa faixa abaixo das mídias (crie a faixa com QE). Fundos gerados em PNG ficam em `02. Brolls/Fundos tela dividida`.
-- As trocas caem nos cortes da V1 sempre que possível: assim o Felipe só muda a posição fixa, sem keyframe.
+- **As trocas entre tela cheia e tela dividida caem sempre nos cortes da V1** (regra). Cada bloco de B-roll começa junto do início de um clipe da V1 e termina junto do fim de um clipe da V1; o clipe da V1 fica inteiro em uma posição, sem keyframe. Ao planejar, encaixe o bloco no corte mais próximo; se o bloco cair dentro de um clipe só, cubra o clipe inteiro. Dentro do bloco as mídias trocam onde a fala pedir.
 
 ### 5. Animação
 - Entrada padrão (= Smooth Caption Up) nos Graphics e nos B-rolls pequenos: Gaussian Blur 35→0 e Opacity 0→100 em 0,27 s; Position Y 0,5776→0,5 em 0,57 s. Use `ease.json` + `applySmoothUp`.
@@ -73,7 +83,11 @@ Detalhes e níveis em `references/padrao.md`. A lógica:
 - Labels: música Cerulean, risers Forest. Bin `10 ÁUDIO / <Leva> - Música e SFX`.
 
 ### 7. Legendas
-O Premiere gera as legendas (pt-BR, 15 caracteres). O Bridge não lê nem move legendas: gere um **arquivo de ajustes** em `99. Temp/legendas_<reel>_ajustes.md` com tempo, texto revisado e posição, para ele aplicar. Padrão em `references/padrao.md` (gancho em caixa alta preta sobre caixa branca; tela dividida sobe pro meio).
+**Quando ele pedir o SRT (testado em 04/11/2026):** monte o áudio do A1 como está na timeline (cada clipe na sua posição), transcreva com o `fala` da Apple (os tempos já saem na minutagem da timeline e o texto é exatamente o que ficou), corrija nomes e números (ex.: "Sebreretts/SPN" → Sean Bratches/ESPN, "34 bilhões" → 3,4 bilhões, "30 por cento" → 30%, "tensão" → atenção), quebre em legendas de até 15 caracteres (quebra também no fim de frase) e grave `Legendas_<reels>.srt` com BOM UTF-8. Suba com `importFiles([srt])` + `seq.createCaptionTrack(item, 0, Sequence.CAPTION_FORMAT_SUBTITLE)` e confira num `exportFramePNG`. O estilo (Inter-Bold, gancho em caixa alta, posição na tela dividida) ele aplica na mão, com Track Style (decidiu em 04/11/2026: nada de PNG nem .mogrt por legenda). O script não consegue estilizar faixa de legenda.
+
+**Duas faixas (regra, 16/11 e 18/11/2026):** a faixa 2 de legenda só com o que está em tela dividida e a 3 só com o que está em tela cheia, em dois SRTs. Nenhuma legenda atravessa a troca entre tela cheia e dividida: se cruzar o corte da V1, quebre pelas palavras. Os tempos saem do `fala` no áudio da timeline, não da legenda do Premiere, que atrasa até 0,5 s. As legendas do gancho viram PNG (caixa alta, um pouco maior, caixa da cor do cliente, na linha da divisão) e saem do SRT. Detalhes em `references/aprendizado.md` (18/11/2026).
+
+Sem SRT: o Premiere gera as legendas (pt-BR, 15 caracteres). O Bridge não lê nem move legendas: gere um **arquivo de ajustes** em `99. Temp/legendas_<reel>_ajustes.md` com tempo, texto revisado e posição, para ele aplicar. Padrão em `references/padrao.md` (gancho em caixa alta preta sobre caixa branca; tela dividida sobe pro meio).
 
 ### 8. Entregar
 - Resumo por Reel: clipes, cobertura, o que veio de onde.
