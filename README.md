@@ -49,7 +49,7 @@ A skill trabalha em etapas (B-roll → tela dividida → música → legendas), 
 cd ~/denoise-reels-felipe && git pull && ./install.sh
 ```
 
-As funções de montagem dos Reels estão em `skills/reels-felipe/scripts/reel_felipe.jsx` (carregue a `lib.jsx` da premiere-base antes) e a conversão de 4K para 1080 em `para_1080.jsx`.
+As funções de montagem dos Reels estão em `skills/reels-felipe/scripts/reel_felipe.jsx` (carregue a `lib.jsx` da premiere-base antes) e montam direto em 1080×1920 (o formato do plano está no topo do arquivo). O `para_1080.jsx` só serve para converter sequência antiga em 4K.
 
 ## O que NÃO está aqui (pegue com a deNoise)
 
